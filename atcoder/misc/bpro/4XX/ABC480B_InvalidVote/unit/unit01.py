@@ -40,34 +40,36 @@ MINSIZE = -( 1 << 59) + 1
 
 def solver():
     N,M=MI()
+    res=[0]*N
     S=[]
     T=[]
-    res=[0]*N
     for _ in range(N):
-        X=input()
-        S.extend([X])
+        x=input()
+        S.extend([x])
     for _ in range(M):
-        X=input()
-        T.extend([X])
-    for j in range(M):
-        Touhyou=T[j]
-        if Touhyou in S:
-            X=S.index(Touhyou)
-            res[X]+=1
+        x=input()
+        T.extend([x])
+    for touhyou in T:
+        if touhyou in S:
+            x=S.index(touhyou)
+            res[x]+=1
         else:
-            Same=[]
-            for k in range(N):
-                Kouho=S[k]
-                if len(Touhyou)==len(Kouho):
-                    Y=zip(Touhyou,Kouho)
+            same=[]
+            for rikkouho in S:
+                if len(touhyou)==len(rikkouho):
+                    z=zip(touhyou,rikkouho)
                     cnt=0
-                    for s,t in Y:
+                    for s,t in z:
                         if s!=t:
                             cnt+=1
                     if cnt==1:
-                        Same.extend([k])
-            if len(Same)==1:
-                res[Same[0]]+=1
+                        x=S.index(rikkouho)
+                        same.extend([x])
+            xdebug(f"投票から導ける立候補のリスト {same}")
+            if len(same)==1:
+                x=same[0]
+                res[x]+=1
+    xdebug(f"S={S},T={T}")
     return res
 
 def resolve():
